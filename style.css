@@ -92,6 +92,11 @@ h2 { color: var(--deep); font: 700 clamp(1.8rem, 3.2vw, 2.55rem)/1.35 var(--seri
 .steps strong { color: var(--deep); font-size: 1rem; }
 .steps p, .motion p { color: var(--muted); font-size: .875rem; margin-top: 4px; }
 .steps a { text-underline-offset: 3px; }
+.muse-download { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; padding: 13px 16px; margin-top: 20px; background: #eef2e9; border: 1px solid #d7e0d2; border-radius: 7px; }
+.muse-download h3 { color: var(--deep); font: 700 1rem/1.5 var(--sans); }
+.muse-links { display: flex; flex-wrap: wrap; gap: 7px; }
+.muse-links .button { background: #fbfdf7; }
+.muse-links .button:hover { background: #dce9d6; }
 .motion-section { padding-block: 36px; }
 .motion { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 18px 20px; background: #eaf0e5; border: 1px solid #d7e0d2; border-radius: 7px; }
 .motion > div { flex: 1 1 28rem; }
