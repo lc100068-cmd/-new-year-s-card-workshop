@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2027年・未年の年賀状デザイン見本帳。好きな見本のプロンプトをコピーして、写真やイラストで自分だけの年賀状を作りましょう。">
+  <meta name="description" content="2027年・未年の年賀状デザイン見本帳。自分や家族、ペットの写真と見本のプロンプトで、動く年賀状を作りましょう。">
   <meta name="theme-color" content="#f7f4eb">
   <title>2027 年賀状デザイン見本帳</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=photo-workshop">
+  <script src="app.js?v=photo-workshop" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#gallery">見本一覧へ移動</a>
@@ -25,9 +25,18 @@
       <div class="hero-copy">
         <div class="eyebrow"><span></span> 2027 <i></i> 令和九年・未年</div>
         <h1 id="title">年賀状デザイン<br>見本帳<span class="title-dot">。</span></h1>
-        <p>好きな絵柄を選んで、AIで自分だけの年賀状に。<br class="desktop-break">家族やペットの写真を使った見本もあります。</p>
+        <p>写真1枚から、動く年賀状へ。<br>自分や家族、ペットの写真に、好きなデザインを合わせてみましょう。</p>
         <a class="button primary" href="#gallery">デザインを選ぶ <span aria-hidden="true">↓</span></a>
       </div>
+    </section>
+
+    <section class="guide shell" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">写真から動く年賀状を作る3ステップ</h2>
+      <ol class="steps">
+        <li><strong>使いたい素材を選ぶ</strong><p>自分・家族・ペットの写真や、お気に入りのイラストを1枚用意します。</p></li>
+        <li><strong>素材とプロンプトをAIに送る</strong><p>AIのチャットに素材を添付します。見本帳で好きなデザインの「プロンプトをコピー」を押し、同じチャットに貼り付けて送ります。</p></li>
+        <li><strong>できた年賀状を動かす</strong><p>気に入った年賀状ができたら、動画を作れるAIに<a href="#motion">動画用プロンプト</a>を送ります。</p></li>
+      </ol>
     </section>
 
     <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
@@ -36,6 +45,7 @@
           <div><p class="kicker">DESIGN GALLERY</p><h2 id="gallery-title">デザイン見本</h2></div>
           <a class="guide-link" href="#guide">プロンプトの使い方 <span aria-hidden="true">↗</span></a>
         </div>
+        <p class="gallery-note">どの見本も、あなたがAIに添付した素材を主役にできます。色や構図を見比べて選んでみましょう。</p>
         <div class="toolbar">
           <div class="filters" id="filters" role="group" aria-label="デザインを絞り込む"></div>
           <p class="count" id="count" role="status"></p>
@@ -45,16 +55,9 @@
       </div>
     </section>
 
-    <section class="guide shell" id="guide" aria-labelledby="guide-title">
-      <p class="kicker">WORKSHOP GUIDE</p>
-      <h2 id="guide-title">年賀状の作り方</h2>
-      <ol class="steps">
-        <li><strong>見本を選ぶ</strong><p>気に入ったデザインの「プロンプトをコピー」を押します。</p></li>
-        <li><strong>AIに貼り付ける</strong><p>Museなど画像を作れるAIのチャットに貼り付けます。写真入りの見本を選んだら、使いたい写真も添付します。</p></li>
-        <li><strong>仕上がりを確認する</strong><p>挨拶文や年号を確認します。色や文面を変えたいときは、同じチャットで追加のお願いをしてみましょう。</p></li>
-      </ol>
+    <section class="motion-section shell" id="motion" aria-labelledby="motion-title">
       <div class="motion">
-        <div><h3>できた年賀状を動かしてみる</h3><p>動画を作れるAIで、完成した年賀状の画像を添えて使えます。</p></div>
+        <div><h2 id="motion-title">できた年賀状を動かしてみる</h2><p>動画を作れる同じチャットなら、そのまま貼り付けて送ります。別のチャットで作るときは、完成した年賀状を添付します。</p></div>
         <button class="button secondary" id="motion-copy" type="button">動画用プロンプトをコピー</button>
       </div>
     </section>
