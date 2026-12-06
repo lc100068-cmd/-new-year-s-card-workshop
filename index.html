@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2027年・未年の年賀状デザイン見本帳。好きな見本のプロンプトをコピーして、写真やイラストで自分だけの年賀状を作りましょう。">
+  <meta name="theme-color" content="#f7f4eb">
+  <title>2027 年賀状デザイン見本帳</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#gallery">見本一覧へ移動</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">未</span> 年賀状づくりワークショップ</a>
+      <nav aria-label="ページ内メニュー"><a href="#gallery">見本一覧</a><a href="#guide">使い方</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="title">
+      <img class="hero-image" src="assets/hero.webp" width="900" height="600" alt="初日の出を背にした白い羊。梅の枝と緑の丘を描いた水彩画" fetchpriority="high">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> 2027 <i></i> 令和九年・未年</div>
+        <h1 id="title">年賀状デザイン<br>見本帳<span class="title-dot">。</span></h1>
+        <p>好きな絵柄を選んで、AIで自分だけの年賀状に。<br class="desktop-break">家族やペットの写真を使った見本もあります。</p>
+        <a class="button primary" href="#gallery">デザインを選ぶ <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="kicker">DESIGN GALLERY</p><h2 id="gallery-title">デザイン見本</h2></div>
+          <a class="guide-link" href="#guide">プロンプトの使い方 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="toolbar">
+          <div class="filters" id="filters" role="group" aria-label="デザインを絞り込む"></div>
+          <p class="count" id="count" role="status"></p>
+        </div>
+        <noscript><p>見本とコピーボタンを表示するには、ブラウザでJavaScriptを有効にしてください。</p></noscript>
+        <div class="grid" id="cards"></div>
+      </div>
+    </section>
+
+    <section class="guide shell" id="guide" aria-labelledby="guide-title">
+      <p class="kicker">WORKSHOP GUIDE</p>
+      <h2 id="guide-title">年賀状の作り方</h2>
+      <ol class="steps">
+        <li><strong>見本を選ぶ</strong><p>気に入ったデザインの「プロンプトをコピー」を押します。</p></li>
+        <li><strong>AIに貼り付ける</strong><p>Museなど画像を作れるAIのチャットに貼り付けます。写真入りの見本を選んだら、使いたい写真も添付します。</p></li>
+        <li><strong>仕上がりを確認する</strong><p>挨拶文や年号を確認します。色や文面を変えたいときは、同じチャットで追加のお願いをしてみましょう。</p></li>
+      </ol>
+      <div class="motion">
+        <div><h3>できた年賀状を動かしてみる</h3><p>動画を作れるAIで、完成した年賀状の画像を添えて使えます。</p></div>
+        <button class="button secondary" id="motion-copy" type="button">動画用プロンプトをコピー</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><p class="footer-title">2027 年賀状デザイン見本帳</p><p>デザイン調査の参考先</p>
+        <ul class="sources">
+          <li><a href="https://www.canva.com/ja_jp/nengajo/templates/" target="_blank" rel="noopener noreferrer">Canva</a></li>
+          <li><a href="https://nengajyo.jp/design/" target="_blank" rel="noopener noreferrer">年賀状.jp</a></li>
+          <li><a href="https://www.designbank-nenga.com/" target="_blank" rel="noopener noreferrer">でざいんばんく</a></li>
+        </ul>
+      </div>
+      <a href="#top" class="back-link">ページ上部へ ↑</a>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="prompt-dialog" aria-labelledby="prompt-title">
+    <div class="dialog-heading"><h2 id="prompt-title">プロンプト</h2><button class="close" id="close-dialog" type="button" aria-label="閉じる">×</button></div>
+    <label for="prompt-text">AIのチャットに貼り付ける文章</label>
+    <textarea id="prompt-text" readonly rows="8"></textarea>
+    <p class="manual-guide" id="manual-guide" hidden>文章を選択しました。長押しまたは端末のコピー操作でコピーできます。</p>
+    <button class="button primary" id="dialog-copy" type="button">プロンプトをコピー</button>
+  </dialog>
+</body>
+</html>
