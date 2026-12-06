@@ -97,6 +97,13 @@ h2 { color: var(--deep); font: 700 clamp(1.8rem, 3.2vw, 2.55rem)/1.35 var(--seri
 .muse-links { display: flex; flex-wrap: wrap; gap: 7px; }
 .muse-links .button { background: #fbfdf7; }
 .muse-links .button:hover { background: #dce9d6; }
+.muse-guide { flex: 0 0 100%; border-top: 1px solid #d7e0d2; }
+.muse-guide summary { min-height: 44px; padding-block: 10px; color: var(--green); cursor: pointer; font-weight: 700; font-size: .88rem; }
+.muse-guide summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.muse-guide figure { max-width: 620px; margin: 0 auto 4px; }
+.muse-guide img { display: block; width: 100%; height: auto; border: 1px solid #d7e0d2; border-radius: 7px; }
+.muse-guide figcaption { margin-top: 8px; text-align: center; font-size: .83rem; }
+.muse-guide figcaption a { color: var(--green); text-underline-offset: 3px; }
 .motion-section { padding-block: 36px; }
 .motion { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 18px 20px; background: #eaf0e5; border: 1px solid #d7e0d2; border-radius: 7px; }
 .motion > div { flex: 1 1 28rem; }
