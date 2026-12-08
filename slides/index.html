@@ -4,24 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111b38">
-  <meta name="description" content="親子でMuseを使い、写真から動く年賀状を作るための講座スライド。">
+  <meta name="description" content="親子でMuseを使って動く年賀状を作る講座スライドと、プロンプトをコピーできる年賀状デザイン見本帳。">
   <title>AIで動く年賀状を作ろう｜親子ワークショップ</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="deck.css">
-  <script src="deck.js" defer></script>
+  <link rel="stylesheet" href="../style.css?v=muse-download-guide">
+  <link rel="stylesheet" href="deck.css?v=workshop-page">
+  <script src="deck.js?v=workshop-page" defer></script>
+  <script src="../app.js?v=workshop-page" defer></script>
 </head>
-<body>
-  <div class="deck" id="deck">
+<body id="top">
+  <a class="skip" href="#gallery">見本一覧へ移動</a>
+  <main>
+  <section class="deck" id="deck" aria-label="講座スライド">
     <header class="topbar">
       <h1>AIで動く年賀状を作ろう</h1>
-      <a class="text-link" href="../">年賀状見本帳を開く <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="#gallery">年賀状見本帳へ <span aria-hidden="true">↓</span></a>
     </header>
-    <main class="stage" id="stage" aria-label="講座スライド">
+    <div class="stage" id="stage" role="group" tabindex="0" aria-label="講座スライド。左右の矢印キーで移動できます。">
+      <div class="slide-track" id="slide-track">
       <img class="slide" id="slide" src="cover.webp" width="960" height="540"
            alt="AIで動く年賀状を作ろう。MetaのパーソナルAIエージェント Museを使って。"
            draggable="false" fetchpriority="high">
-    </main>
-    <footer class="toolbar">
+      </div>
+    </div>
+    <div class="deck-toolbar">
       <div class="caption">
         <h2 id="slide-title">親子で動く年賀状を作ろう</h2>
         <p id="slide-note">おうちの人といっしょに、写真1枚から動く年賀状を作ろう。</p>
@@ -38,7 +44,76 @@
         <button type="button" id="fullscreen" aria-label="全画面で表示" hidden>⛶ <span>全画面</span></button>
       </nav>
       <p id="fullscreen-status" class="status" role="status"></p>
-    </footer>
-  </div>
+    </div>
+  </section>
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><h2 id="gallery-title">2027 年賀状デザイン見本帳</h2></div>
+          <a class="guide-link" href="#guide">プロンプトの使い方 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="gallery-note">どの見本も、あなたがAIに添付した素材を主役にできます。色や構図を見比べて選んでみましょう。</p>
+        <div class="toolbar">
+          <div class="filters" id="filters" role="group" aria-label="デザインを絞り込む"></div>
+          <p class="count" id="count" role="status"></p>
+        </div>
+        <noscript><p>見本とコピーボタンを表示するには、ブラウザでJavaScriptを有効にしてください。</p></noscript>
+        <div class="grid" id="cards"></div>
+      </div>
+    </section>
+
+    <section class="motion-section shell" id="motion" aria-labelledby="motion-title">
+      <div class="motion">
+        <div><h2 id="motion-title">できた年賀状を動かしてみる</h2><p>動画を作れる同じチャットなら、10秒の動画用プロンプトをそのまま貼り付けて送ります。別のチャットで作るときは、完成した年賀状を添付します。</p></div>
+        <button class="button secondary" id="motion-copy" type="button">動画用プロンプトをコピー</button>
+      </div>
+    </section>
+    <section class="guide shell" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">写真から動く年賀状を作る3ステップ</h2>
+      <ol class="steps">
+        <li><strong>使いたい素材を選ぶ</strong><p>自分・家族・ペットの写真や、お気に入りのイラストを1枚用意します。</p></li>
+        <li><strong>素材とプロンプトをAIに送る</strong><p>AIのチャットに素材を添付します。見本帳で好きなデザインの「プロンプトをコピー」を押し、同じチャットに貼り付けて送ります。</p></li>
+        <li><strong>できた年賀状を動かす</strong><p>気に入った年賀状ができたら、動画を作れるAIに<a href="#motion">動画用プロンプト</a>を送ります。</p></li>
+      </ol>
+      <section class="muse-download" id="muse-download" aria-labelledby="muse-title">
+        <h3 id="muse-title">Muse（ミューズ）をダウンロード</h3>
+        <div class="muse-links">
+          <a class="button secondary" href="https://apps.apple.com/jp/app/muse-from-meta/id6760173601" target="_blank" rel="noopener noreferrer">iPhone・iPad</a>
+          <a class="button secondary" href="https://play.google.com/store/apps/details?gl=JP&amp;hl=ja&amp;id=com.facebook.aura" target="_blank" rel="noopener noreferrer">Android</a>
+          <a class="button secondary" href="https://ai.meta.com/muse/download/" target="_blank" rel="noopener noreferrer">Mac（Meta公式）</a>
+        </div>
+        <details class="muse-guide">
+          <summary>画像でダウンロード手順を見る</summary>
+          <figure>
+            <img src="../assets/muse-download-guide.webp" width="900" height="942" loading="lazy" decoding="async" alt="Museのダウンロード手順。1. 上の端末別ボタンでストアを開く。2. iPhone・iPadは「入手」、Androidは「インストール」を押す。3. インストール完了後に「開く」を押す。MacはMeta公式ページで「Download for macOS」を選ぶ。">
+            <figcaption><a href="../assets/muse-download-guide.webp" target="_blank" rel="noopener noreferrer">手順画像を拡大する</a></figcaption>
+          </figure>
+        </details>
+      </section>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><p class="footer-title">2027 年賀状デザイン見本帳</p><p>デザイン調査の参考先</p>
+        <ul class="sources">
+          <li><a href="https://www.canva.com/ja_jp/nengajo/templates/" target="_blank" rel="noopener noreferrer">Canva</a></li>
+          <li><a href="https://nengajyo.jp/design/" target="_blank" rel="noopener noreferrer">年賀状.jp</a></li>
+          <li><a href="https://www.designbank-nenga.com/" target="_blank" rel="noopener noreferrer">でざいんばんく</a></li>
+        </ul>
+      </div>
+      <a href="#top" class="back-link">ページ上部へ ↑</a>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="prompt-dialog" aria-labelledby="prompt-title">
+    <div class="dialog-heading"><h2 id="prompt-title">プロンプト</h2><button class="close" id="close-dialog" type="button" aria-label="閉じる">×</button></div>
+    <label for="prompt-text">AIのチャットに貼り付ける文章</label>
+    <textarea id="prompt-text" readonly rows="8"></textarea>
+    <p class="manual-guide" id="manual-guide" hidden>文章を選択しました。長押しまたは端末のコピー操作でコピーできます。</p>
+    <button class="button primary" id="dialog-copy" type="button">プロンプトをコピー</button>
+  </dialog>
 </body>
 </html>

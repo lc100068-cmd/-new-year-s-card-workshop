@@ -1,3 +1,4 @@
+const catalogAssetFolder = new URL('assets/', document.currentScript.src);
 const categories = ['すべて', '和風', 'かわいい', 'シンプル', '写真入り', '仕事向け', '個性派'];
 
 const designs = [
@@ -127,7 +128,7 @@ function makeCard(design, index) {
   card.innerHTML = `
     <div class="preview">
       <div class="postcard ${design.tone}">
-        <img src="assets/${design.id}.webp" alt="${design.alt}" width="384" height="512" ${index > 3 ? 'loading="lazy"' : ''} decoding="async">
+        <img src="${new URL(design.id + '.webp', catalogAssetFolder).href}" alt="${design.alt}" width="384" height="512" ${index > 3 ? 'loading="lazy"' : ''} decoding="async">
         <div class="postcard-type ${design.size ? 'large' : ''}" aria-hidden="true">
           <span>${design.greeting}</span><small>2027</small>
         </div>
