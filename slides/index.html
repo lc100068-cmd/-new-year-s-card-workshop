@@ -4,111 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111b38">
-  <meta name="description" content="MetaのパーソナルAIエージェント Museを使って、動く年賀状を作るワークショップの講座スライド。">
-  <title>AIで動く年賀状を作ろう｜講座スライド</title>
+  <meta name="description" content="親子でMuseを使い、写真から動く年賀状を作るための講座スライド。">
+  <title>AIで動く年賀状を作ろう｜親子ワークショップ</title>
   <link rel="icon" href="data:,">
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
-      color: #f8f9ff;
-      background: #0d142a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      height: 100vh;
-      height: 100dvh;
-      background: radial-gradient(ellipse at 50% 42%, #26355e 0%, #111b38 55%, #0d142a 100%);
-    }
-    .stage {
-      display: grid;
-      place-items: center;
-      min-height: 0;
-      padding: clamp(10px, 2.6vw, 32px);
-    }
-    .slide {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-width: 0;
-      min-height: 0;
-      object-fit: contain;
-    }
-    .stage:fullscreen {
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      background: #050814;
-    }
-    .stage::backdrop { background: #050814; }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      padding: 8px clamp(10px, 2.6vw, 32px) max(10px, env(safe-area-inset-bottom));
-      border-top: 1px solid #9eb9ef29;
-      background: #0d142a;
-    }
-    .control {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 6px 13px;
-      border: 1px solid #9eb9ef4d;
-      border-radius: 8px;
-      color: #f8f9ff;
-      background: #1c294a;
-      font: 700 .82rem/1.3 "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .control[hidden] { display: none; }
-    .control:hover { background: #293b64; }
-    .control:focus-visible { outline: 2px solid #a8d9ff; outline-offset: 3px; }
-    .status { margin: 0; color: #dae3fc; font-size: .8rem; }
-    .status:empty { display: none; }
-    @media print {
-      :root, body { background: white; height: auto; }
-      body { display: block; }
-      .stage { padding: 0; }
-      .slide { height: auto; }
-      .toolbar { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="deck.css">
+  <script src="deck.js" defer></script>
 </head>
 <body>
-  <main class="stage" id="stage" aria-label="動く年賀状講座の表紙スライド">
-    <img class="slide" src="cover.webp" width="960" height="540" alt="AIで動く年賀状を作ろう。MetaのパーソナルAIエージェント Museを使って。羊の年賀状と、パソコンを使うキャラクターのイラスト。" fetchpriority="high">
-  </main>
-  <footer class="toolbar" aria-label="スライドの操作">
-    <a class="control" href="../">年賀状見本帳を開く <span aria-hidden="true">↗</span></a>
-    <p class="status" id="fullscreen-status" role="status"></p>
-    <button class="control" id="fullscreen" type="button" hidden><span aria-hidden="true">⛶</span> 全画面で表示</button>
-  </footer>
-  <script>
-    const stage = document.querySelector('#stage');
-    const fullscreen = document.querySelector('#fullscreen');
-    const status = document.querySelector('#fullscreen-status');
-
-    if (document.fullscreenEnabled && stage.requestFullscreen) {
-      fullscreen.hidden = false;
-      fullscreen.addEventListener('click', async () => {
-        try {
-          await stage.requestFullscreen();
-          status.textContent = '';
-        } catch {
-          status.textContent = 'このブラウザでは全画面表示に切り替えられませんでした。';
-        }
-      });
-    }
-  </script>
+  <div class="deck" id="deck">
+    <header class="topbar">
+      <h1>AIで動く年賀状を作ろう</h1>
+      <a class="text-link" href="../">年賀状見本帳を開く <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="stage" id="stage" aria-label="講座スライド">
+      <img class="slide" id="slide" src="cover.webp" width="960" height="540"
+           alt="AIで動く年賀状を作ろう。MetaのパーソナルAIエージェント Museを使って。"
+           draggable="false" fetchpriority="high">
+    </main>
+    <footer class="toolbar">
+      <div class="caption">
+        <h2 id="slide-title">親子で動く年賀状を作ろう</h2>
+        <p id="slide-note">おうちの人といっしょに、写真1枚から動く年賀状を作ろう。</p>
+        <div class="actions" id="slide-links" hidden></div>
+      </div>
+      <nav class="controls" id="deck-controls" aria-label="スライドの操作" hidden>
+        <button type="button" id="previous" aria-label="前のスライド">‹ <span>前へ</span></button>
+        <p id="page-count" role="status"></p>
+        <button type="button" id="next" aria-label="次のスライド"><span>次へ</span> ›</button>
+        <label class="toc">
+          <span>目次</span>
+          <select id="slide-picker" aria-label="スライドの目次"></select>
+        </label>
+        <button type="button" id="fullscreen" aria-label="全画面で表示" hidden>⛶ <span>全画面</span></button>
+      </nav>
+      <p id="fullscreen-status" class="status" role="status"></p>
+    </footer>
+  </div>
 </body>
 </html>
